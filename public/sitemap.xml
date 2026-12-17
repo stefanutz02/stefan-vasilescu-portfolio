@@ -1,66 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- English (default) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://stefanvasilescu.com/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://stefanvasilescu.com/" />
-    <xhtml:link rel="alternate" hreflang="ro" href="https://stefanvasilescu.com/ro/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stefanvasilescu.com/" />
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/stefan-vasilescu-portrait.jpg</image:loc>
-      <image:title>Stefan Vasilescu - Full-Stack Developer</image:title>
-      <image:caption>Portrait of Stefan Vasilescu, CEO of Vesko Software and Co-Founder of Era Innovations</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/og-image.jpg</image:loc>
-      <image:title>Stefan Vasilescu - Full-Stack Developer, CEO of Vesko Software</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/projects/erainnovations.jpg</image:loc>
-      <image:title>Era Innovations website by Stefan Vasilescu</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/projects/obiectiv-imobiliare.jpg</image:loc>
-      <image:title>Obiectiv Imobiliare mobile app by Stefan Vasilescu</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/projects/orario.jpg</image:loc>
-      <image:title>Orario school timetable generator by Stefan Vasilescu</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/projects/arhiva-note.jpg</image:loc>
-      <image:title>Arhiva Note school records app by Stefan Vasilescu</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/projects/anya-events.jpg</image:loc>
-      <image:title>Anya Events Shopify store by Stefan Vasilescu</image:title>
-    </image:image>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stefanvasilescu.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://stefanvasilescu.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stefanvasilescu.com/"/>
+    <image:image><image:loc>https://stefanvasilescu.com/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/stefan-vasilescu-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/work/orario.webp</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/work/obiectiv-imobiliare.webp</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/work/erainnovations-fold-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/work/arhiva-note.webp</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/work/anya-events-fold-1280.webp</image:loc></image:image>
   </url>
-
-  <!-- Romanian -->
   <url>
     <loc>https://stefanvasilescu.com/ro/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://stefanvasilescu.com/" />
-    <xhtml:link rel="alternate" hreflang="ro" href="https://stefanvasilescu.com/ro/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stefanvasilescu.com/" />
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/stefan-vasilescu-portrait.jpg</image:loc>
-      <image:title>Ștefan Vasilescu - Dezvoltator Full-Stack</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://stefanvasilescu.com/og-image-ro.jpg</image:loc>
-      <image:title>Ștefan Vasilescu - Dezvoltator Full-Stack, CEO Vesko Software</image:title>
-    </image:image>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stefanvasilescu.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://stefanvasilescu.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stefanvasilescu.com/"/>
+    <image:image><image:loc>https://stefanvasilescu.com/og-image-ro.jpg</image:loc></image:image>
+    <image:image><image:loc>https://stefanvasilescu.com/stefan-vasilescu-portrait.jpg</image:loc></image:image>
   </url>
-
 </urlset>

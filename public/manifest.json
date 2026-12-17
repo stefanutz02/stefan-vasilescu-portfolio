@@ -1,13 +1,13 @@
 {
   "name": "Stefan Vasilescu — Full-Stack Developer",
   "short_name": "Stefan Vasilescu",
-  "description": "Stefan Vasilescu — Full-Stack Developer from Romania, CEO of Vesko Software and Co-Founder of Era Innovations.",
+  "description": "Full-stack developer from Piatra Neamț, Romania. CEO of Vesko Software and co-founder of Era Innovations.",
+  "id": "/",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
-  "orientation": "portrait-primary",
   "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "en",
   "icons": [
     {
@@ -23,24 +23,16 @@
       "purpose": "any"
     },
     {
+      "src": "/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ],
-  "categories": [
-    "portfolio",
-    "technology",
-    "developer"
-  ],
-  "screenshots": [
-    {
-      "src": "/og-image.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
-      "form_factor": "wide"
-    }
-  ],
-  "id": "/"
+  ]
 }

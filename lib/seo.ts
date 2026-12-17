@@ -1,80 +1,60 @@
 import type { Metadata } from 'next';
-import type { Language } from './translations';
-import { companies, projects, socials } from './data';
-
-/* ------------------------------------------------------------------ */
-/*  Single source of truth for SEO                                     */
-/* ------------------------------------------------------------------ */
+import { EMAIL, projects, socials, type Lang } from './content';
 
 export const SITE_URL = 'https://stefanvasilescu.com';
 export const NAME = 'Stefan Vasilescu';
-/** Diacritic + handle spellings people may search for. */
-export const ALTERNATE_NAMES = ['Ștefan Vasilescu', 'Stefan Vasilescu Piatra Neamț', 'stefanutz02'];
+export const LAST_MODIFIED = '2026-12-01';
+const ALTERNATE_NAMES = ['Ștefan Vasilescu', 'Stefan Vasilescu Piatra Neamț', 'stefanutz02'];
 
-export const PAGE_URL: Record<Language, string> = {
+export const PAGE_URL: Record<Lang, string> = {
   en: `${SITE_URL}/`,
   ro: `${SITE_URL}/ro/`,
 };
 
 const COPY = {
   en: {
-    title: 'Stefan Vasilescu — Full-Stack Developer, CEO of Vesko Software',
+    title: 'Stefan Vasilescu — Full-Stack Developer | Vesko Software',
     description:
-      'Stefan Vasilescu is a full-stack developer from Piatra Neamț, Romania — CEO of Vesko Software and Co-Founder of Era Innovations. React, Next.js, Node.js and React Native apps, plus robotics & IoT.',
-    ogAlt: 'Stefan Vasilescu — Full-Stack Developer, CEO of Vesko Software',
+      'Full-stack developer from Piatra Neamț, Romania. CEO of Vesko Software, co-founder of Era Innovations. Web and mobile apps built with React and Node.js.',
     locale: 'en_US',
     altLocale: 'ro_RO',
     ogImage: '/og-image.jpg',
     jobTitle: 'Full-Stack Developer',
-    personDescription:
-      'Full-stack developer from Piatra Neamț, Romania. CEO of Vesko Software and Co-Founder of Era Innovations, building web and mobile products, robotics and IoT.',
   },
   ro: {
-    title: 'Ștefan Vasilescu — Dezvoltator Full-Stack, CEO Vesko Software',
+    title: 'Ștefan Vasilescu — Dezvoltator Full-Stack | Vesko Software',
     description:
-      'Ștefan Vasilescu este dezvoltator full-stack din Piatra Neamț — CEO Vesko Software și Co-Fondator Era Innovations. Aplicații web și mobile cu React, Next.js, Node.js și React Native, plus robotică și IoT.',
-    ogAlt: 'Ștefan Vasilescu — Dezvoltator Full-Stack, CEO Vesko Software',
+      'Dezvoltator full-stack din Piatra Neamț. CEO Vesko Software, co-fondator Era Innovations. Aplicații web și mobile construite cu React și Node.js.',
     locale: 'ro_RO',
     altLocale: 'en_US',
     ogImage: '/og-image-ro.jpg',
     jobTitle: 'Dezvoltator Full-Stack',
-    personDescription:
-      'Dezvoltator full-stack din Piatra Neamț, România. CEO Vesko Software și Co-Fondator Era Innovations, construiește produse web și mobile, robotică și IoT.',
   },
 } as const;
 
-const KEYWORDS = [
-  'Stefan Vasilescu',
-  'Ștefan Vasilescu',
-  'Stefan Vasilescu developer',
-  'Stefan Vasilescu Vesko',
-  'Stefan Vasilescu Piatra Neamt',
-  'Full-Stack Developer',
-  'Dezvoltator Full-Stack',
-  'Vesko Software',
-  'Era Innovations',
-  'React Developer Romania',
-  'Next.js Developer',
-  'React Native Developer',
-  'Piatra Neamt Developer',
-  'Robotics',
-  'IoT',
-];
-
-export function buildMetadata(lang: Language): Metadata {
+export function buildMetadata(lang: Lang): Metadata {
   const c = COPY[lang];
   return {
+    metadataBase: new URL(SITE_URL),
     title: { absolute: c.title },
     description: c.description,
-    keywords: KEYWORDS,
+    applicationName: NAME,
+    authors: [{ name: NAME, url: SITE_URL }],
+    creator: NAME,
     alternates: {
       canonical: PAGE_URL[lang],
-      languages: {
-        en: PAGE_URL.en,
-        ro: PAGE_URL.ro,
-        'x-default': PAGE_URL.en,
-      },
+      languages: { en: PAGE_URL.en, ro: PAGE_URL.ro, 'x-default': PAGE_URL.en },
     },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      ],
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
+    manifest: '/manifest.json',
     openGraph: {
       type: 'profile',
       firstName: 'Stefan',
@@ -86,15 +66,7 @@ export function buildMetadata(lang: Language): Metadata {
       siteName: NAME,
       title: c.title,
       description: c.description,
-      images: [
-        { url: c.ogImage, width: 1200, height: 630, alt: c.ogAlt },
-        {
-          url: '/stefan-vasilescu-portrait.jpg',
-          width: 800,
-          height: 800,
-          alt: 'Stefan Vasilescu, Full-Stack Developer, portrait photograph',
-        },
-      ],
+      images: [{ url: c.ogImage, width: 1200, height: 630, alt: c.title }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -104,18 +76,14 @@ export function buildMetadata(lang: Language): Metadata {
       description: c.description,
       images: [c.ogImage],
     },
+    robots: { index: true, follow: true },
   };
 }
 
-/* ------------------------------------------------------------------ */
-/*  JSON-LD — ProfilePage + Person (what Google uses for name queries) */
-/* ------------------------------------------------------------------ */
-
-export function buildJsonLd(lang: Language) {
+export function buildJsonLd(lang: Lang) {
   const c = COPY[lang];
   const url = PAGE_URL[lang];
   const person = `${SITE_URL}/#person`;
-
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -129,8 +97,16 @@ export function buildJsonLd(lang: Language) {
         isPartOf: { '@id': `${SITE_URL}/#website` },
         mainEntity: { '@id': person },
         about: { '@id': person },
-        primaryImageOfPage: { '@id': `${SITE_URL}/#portrait` },
-        dateModified: '2026-09-25',
+        dateModified: LAST_MODIFIED,
+        primaryImageOfPage: `${SITE_URL}/og-image${lang === 'ro' ? '-ro' : ''}.jpg`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: NAME,
+        inLanguage: ['en', 'ro'],
+        publisher: { '@id': person },
       },
       {
         '@type': 'Person',
@@ -140,75 +116,44 @@ export function buildJsonLd(lang: Language) {
         givenName: 'Stefan',
         familyName: 'Vasilescu',
         url: SITE_URL,
-        image: {
-          '@type': 'ImageObject',
-          '@id': `${SITE_URL}/#portrait`,
-          url: `${SITE_URL}/stefan-vasilescu-portrait.jpg`,
-          contentUrl: `${SITE_URL}/stefan-vasilescu-portrait.jpg`,
-          caption: 'Stefan Vasilescu, Full-Stack Developer and CEO of Vesko Software',
-          width: 800,
-          height: 800,
-        },
+        image: `${SITE_URL}/stefan-vasilescu-portrait.jpg`,
         jobTitle: c.jobTitle,
-        description: c.personDescription,
-        email: 'mailto:contact@stefanvasilescu.com',
-        telephone: '+40771424077',
-        nationality: { '@type': 'Country', name: 'Romania' },
+        description: c.description,
+        email: `mailto:${EMAIL}`,
+        knowsLanguage: [
+          { '@type': 'Language', name: 'Romanian', alternateName: 'ro' },
+          { '@type': 'Language', name: 'English', alternateName: 'en' },
+        ],
+        alumniOf: {
+          '@type': 'MiddleSchool',
+          name: 'Școala Gimnazială nr. 5 Piatra Neamț',
+          address: { '@type': 'PostalAddress', addressLocality: 'Piatra Neamț', addressCountry: 'RO' },
+        },
+        award: [
+          lang === 'ro'
+            ? 'Premiul I, Concursul Interjudețean TECHNO-VOC 2026, Competențe Digitale Aplicate (T.I.C.)'
+            : '1st prize, TECHNO-VOC 2026 inter-county competition, Applied Digital Skills (ICT)',
+        ],
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'EF SET English Certificate, C2 Proficient (84/100)',
+          credentialCategory: 'certificate',
+          url: 'https://cert.efset.org/Sm9p8q',
+        },
         homeLocation: {
           '@type': 'Place',
           name: 'Piatra Neamț, Romania',
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Piatra Neamț',
-            addressRegion: 'Neamț',
-            addressCountry: 'RO',
-          },
+          address: { '@type': 'PostalAddress', addressLocality: 'Piatra Neamț', addressCountry: 'RO' },
         },
         worksFor: [
-          { '@id': `${SITE_URL}/#vesko` },
-          { '@id': `${SITE_URL}/#era` },
+          { '@type': 'Organization', name: 'Vesko Software', url: 'https://vesko.ro' },
+          { '@type': 'Organization', name: 'Era Innovations', url: 'https://erainnovations.ro' },
         ],
-        sameAs: socials.filter((s) => s.id !== 'email').map((s) => s.href),
-        knowsAbout: [
-          'Full-Stack Development',
-          'React',
-          'Next.js',
-          'Node.js',
-          'React Native',
-          'TypeScript',
-          'Docker',
-          'Robotics',
-          'Internet of Things',
-        ],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: NAME,
-        alternateName: ['Stefan Vasilescu Portfolio', 'stefanvasilescu.com'],
-        publisher: { '@id': person },
-        inLanguage: ['en', 'ro'],
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#vesko`,
-        name: companies[0].name,
-        url: companies[0].href,
-        logo: 'https://vesko.ro/apple-icon.png',
-        founder: { '@id': person },
-        employee: { '@id': person },
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#era`,
-        name: companies[1].name,
-        url: companies[1].href,
-        founder: { '@id': person },
+        sameAs: socials.map((s) => s.href),
+        knowsAbout: ['Full-Stack Development', 'React', 'Next.js', 'Node.js', 'React Native', 'TypeScript', 'Robotics', 'Internet of Things'],
       },
       {
         '@type': 'ItemList',
-        '@id': `${url}#projects`,
         name: lang === 'ro' ? 'Proiecte' : 'Projects',
         itemListElement: projects.map((p, i) => ({
           '@type': 'ListItem',
@@ -216,11 +161,10 @@ export function buildJsonLd(lang: Language) {
           item: {
             '@type': 'CreativeWork',
             name: p.title,
-            description: p.description[lang],
-            ...(p.link || p.appStore ? { url: p.link ?? p.appStore } : {}),
-            ...(p.image ? { image: `${SITE_URL}${p.image}` } : {}),
+            description: p.summary[lang],
+            url: p.links[0]?.href,
+            image: `${SITE_URL}${p.image.src}`,
             creator: { '@id': person },
-            keywords: p.tags.join(', '),
           },
         })),
       },
@@ -228,5 +172,4 @@ export function buildJsonLd(lang: Language) {
   };
 }
 
-/* rel="me" links help search engines confirm the same person owns these profiles */
-export const REL_ME = socials.filter((s) => s.id !== 'email').map((s) => s.href);
+export const REL_ME = socials.map((s) => s.href);
