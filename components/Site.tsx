@@ -8,6 +8,7 @@ import { Magnetic } from './Magnetic';
 import { Clock } from './Clock';
 import { ArrowDown, ArrowNE } from './Icons';
 import { ContactForm } from './ContactForm';
+import { Projects } from './Projects';
 import { useSiteMotion } from './useSiteMotion';
 import { scrollToHash } from './scroll';
 
@@ -161,72 +162,7 @@ export function Site({ lang }: { lang: Lang }) {
               </p>
             </div>
 
-            <ol className="work__list">
-              {projects.map((p, i) => {
-                const primary = p.links[0];
-                return (
-                  <li className="project grid" key={p.id} data-project>
-                    <a
-                      className="project__media"
-                      data-frame={p.frame}
-                      href={primary.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${p.title} — ${primary.label}`}
-                      data-media
-                      data-cursor={t.work.view}
-                    >
-                      <div className="project__img" data-parallax>
-                        <img
-                          src={p.image.src}
-                          srcSet={p.image.srcSet}
-                          sizes="(max-width: 1100px) 92vw, 60vw"
-                          width={p.image.w}
-                          height={p.image.h}
-                          alt={p.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    </a>
-
-                    <div className="project__info" data-stagger>
-                      <span className="project__num" data-stagger-item>
-                        {pad(i + 1)} — {pad(projects.length)}
-                      </span>
-                      <h3 className="project__title" data-stagger-item>
-                        {p.title}
-                      </h3>
-                      <p className="project__kind" data-stagger-item>
-                        {p.kind[lang]}
-                      </p>
-                      <p className="project__summary" data-stagger-item>
-                        {p.summary[lang]}
-                      </p>
-                      <dl className="project__meta" data-stagger-item>
-                        <div>
-                          <dt>{t.work.role}</dt>
-                          <dd>{p.role[lang]}</dd>
-                        </div>
-                        <div>
-                          <dt>{t.work.stack}</dt>
-                          <dd>{p.stack.join(', ')}</dd>
-                        </div>
-                      </dl>
-                      <div className="project__links" data-stagger-item>
-                        {p.links.map((l) => (
-                          <a className="ulink" key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                            {l.label}
-                            <ArrowNE />
-                            <span className="sr-only"> — {p.title}</span>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+            <Projects t={t} lang={lang} />
           </div>
         </section>
 
@@ -392,9 +328,6 @@ export function Site({ lang }: { lang: Lang }) {
         </div>
       </footer>
 
-      <div className="cursor-tag glass" data-cursor-tag aria-hidden="true">
-        {t.work.view}
-      </div>
       <div className="grain" aria-hidden="true" />
     </div>
   );

@@ -43,6 +43,11 @@ A full redesign: OLED black, one blue light source, Geist typography, a WebGL he
 |---|---|
 | [Orario](https://github.com/stefanutz02/orario) | Timetable generator for Romanian schools |
 | [Obiectiv Imobiliare](https://play.google.com/store/apps/details?id=com.obiectivimobiliare.app) | Real estate app for iOS and Android |
+| [Humanity Without Exception](https://humanitywithoutexception.org) | Website and dashboard for a humanitarian initiative |
+| [Afterglow](https://github.com/stefanutz02/afterglow) | Turns concert clips into aftermovies and posts |
+| [Sentry](https://github.com/stefanutz02/sentry) | SOS button for the people you trust |
+| [Vesko](https://github.com/stefanutz02/vesko-website) | Digital studio website |
+| [STFBus](https://github.com/stefanutz02/stf-bus) | Live public transport concept |
 | [Era Innovations](https://erainnovations.ro) | Studio website and API |
 | [Arhiva Note](https://github.com/stefanutz02/arhiva-note) | Local-first school records |
 | [Anya Events](https://anya-events.ro) | Shopify store for event décor |
@@ -65,6 +70,7 @@ The CV files and their generator are not part of this repository, so the CV down
 | SEO metadata and JSON-LD | `lib/seo.ts` |
 | Design tokens and section styles | `app/globals.css` |
 | Page composition | `components/Site.tsx` |
+| Project cards and details | `components/Projects.tsx` |
 | Scroll and entrance motion | `components/useSiteMotion.ts` |
 | Hero shader | `components/LightField.tsx` |
 | Navigation | `components/Nav.tsx` |

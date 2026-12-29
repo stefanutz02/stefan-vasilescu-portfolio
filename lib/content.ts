@@ -25,8 +25,6 @@ export interface Project {
   stack: string[];
   image: { src: string; srcSet?: string; w: number; h: number };
   imageAlt: string;
-  /** 'screen' = a straight browser capture, 'stage' = a device mock on black. */
-  frame: 'screen' | 'stage';
   links: Link[];
 }
 
@@ -43,7 +41,6 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'MySQL'],
     image: { src: '/work/orario.webp', w: 800, h: 450 },
     imageAlt: 'Orario timetable editor showing a weekly class schedule with move suggestions',
-    frame: 'stage',
     links: [
       { label: 'Live', href: 'https://orario.stefanvasilescu.com' },
       { label: 'Source', href: 'https://github.com/stefanutz02/orario' },
@@ -61,10 +58,92 @@ export const projects: Project[] = [
     stack: ['React Native', 'Expo', 'Node.js', 'Groq'],
     image: { src: '/work/obiectiv-imobiliare.webp', w: 800, h: 450 },
     imageAlt: 'Obiectiv Imobiliare app open on an iPhone, showing property search',
-    frame: 'stage',
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/ro/app/obiectiv-imobiliare/id6754935818?l=ro' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.obiectivimobiliare.app&hl=ro' },
+    ],
+  },
+  {
+    id: 'humanity-without-exception',
+    title: 'Humanity Without Exception',
+    kind: { en: 'Humanitarian initiative website', ro: 'Site pentru o inițiativă umanitară' },
+    summary: {
+      en: 'A website in 11 languages whose 3D scene moves as you scroll, with a dashboard behind it: volunteer applications, contracts signed online, donations and a blog.',
+      ro: 'Un site în 11 limbi, cu o scenă 3D care se mișcă odată cu derularea, și un panou în spatele lui: înscrieri de voluntari, contracte semnate online, donații și blog.',
+    },
+    role: { en: 'Design, full stack', ro: 'Design, full stack' },
+    stack: ['three.js', 'JavaScript', 'Node.js', 'SQLite'],
+    image: { src: '/work/humanity-without-exception-1280.webp', srcSet: '/work/humanity-without-exception-640.webp 640w, /work/humanity-without-exception-1280.webp 1280w', w: 1280, h: 800 },
+    imageAlt: 'Humanity Without Exception homepage with a row of 3D wooden figures',
+    links: [
+      { label: 'Live', href: 'https://humanitywithoutexception.org' },
+    ],
+  },
+  {
+    id: 'afterglow',
+    title: 'Afterglow',
+    kind: { en: 'Concert clips into aftermovies', ro: 'Aftermovie din clipuri de concert' },
+    summary: {
+      en: 'Turns phone clips from a concert into a week of posts. It listens for the drops, picks the strongest moments, cuts them on the beat and writes the captions. Built with the Era Innovations team at the Hackstage.ai 2026 hackathon.',
+      ro: 'Transformă clipurile filmate cu telefonul la un concert în postări pentru o săptămână. Ascultă muzica, alege momentele cele mai puternice, le montează pe beat și scrie textele. Făcut cu echipa Era Innovations la hackathonul Hackstage.ai 2026.',
+    },
+    role: { en: 'Development', ro: 'Dezvoltare' },
+    stack: ['Next.js', 'Python', 'FastAPI', 'FFmpeg', 'Gemini'],
+    image: { src: '/work/afterglow-1280.webp', srcSet: '/work/afterglow-640.webp 640w, /work/afterglow-1280.webp 1280w', w: 1280, h: 800 },
+    imageAlt: 'Afterglow homepage with the headline The show is over. The content starts now.',
+    links: [
+      { label: 'Live', href: 'https://afterglow.erainnovations.ro' },
+      { label: 'Source', href: 'https://github.com/stefanutz02/afterglow' },
+    ],
+  },
+  {
+    id: 'sentry',
+    title: 'Sentry',
+    kind: { en: 'SOS button for people you trust', ro: 'Buton SOS pentru cei apropiați' },
+    summary: {
+      en: 'Hold one button for three seconds and everyone in your group gets an alarm, an email and your location. It installs from the browser on Android and iPhone, and keeps retrying until the server confirms.',
+      ro: 'Ții apăsat un buton trei secunde și toți cei din grup primesc o alarmă, un e-mail și locația ta. Se instalează din browser pe Android și iPhone și reîncearcă până când serverul confirmă.',
+    },
+    role: { en: 'Product, full stack', ro: 'Produs, full stack' },
+    stack: ['PWA', 'Node.js', 'Express', 'Web Push'],
+    image: { src: '/work/sentry-1280.webp', srcSet: '/work/sentry-640.webp 640w, /work/sentry-1280.webp 1280w', w: 1280, h: 800 },
+    imageAlt: 'Three Sentry screens: the SOS button, let go to send, and the alarm a group member receives',
+    links: [
+      { label: 'Live', href: 'https://sentry.stefanvasilescu.com' },
+      { label: 'Source', href: 'https://github.com/stefanutz02/sentry' },
+    ],
+  },
+  {
+    id: 'vesko',
+    title: 'Vesko',
+    kind: { en: 'Digital studio website', ro: 'Site pentru studio digital' },
+    summary: {
+      en: 'The website of Vesko, the studio I lead. Romanian and English, exported as static pages, with services, prices, work and a blog.',
+      ro: 'Site-ul Vesko, studioul pe care îl conduc. În română și engleză, exportat ca pagini statice, cu servicii, prețuri, portofoliu și blog.',
+    },
+    role: { en: 'Design, front end', ro: 'Design, front end' },
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion'],
+    image: { src: '/work/vesko-1280.webp', srcSet: '/work/vesko-640.webp 640w, /work/vesko-1280.webp 1280w', w: 1280, h: 800 },
+    imageAlt: 'Vesko homepage with the headline Construim site-uri, aplicații și platforme care aduc clienți',
+    links: [
+      { label: 'Live', href: 'https://vesko.ro' },
+      { label: 'Source', href: 'https://github.com/stefanutz02/vesko-website' },
+    ],
+  },
+  {
+    id: 'stf-bus',
+    title: 'STFBus',
+    kind: { en: 'Live public transport concept', ro: 'Concept de transport public live' },
+    summary: {
+      en: 'A working concept for buses in Piatra Neamț: live positions on a map, arrival screens for stations, a passenger app and an admin panel. A GPS simulator stands in for real buses. Not affiliated with the local operator.',
+      ro: 'Un concept funcțional pentru autobuzele din Piatra Neamț: poziții live pe hartă, ecrane cu sosiri în stații, aplicație pentru călători și panou de administrare. Un simulator GPS ține locul autobuzelor reale. Fără legătură cu operatorul local.',
+    },
+    role: { en: 'Product, full stack', ro: 'Produs, full stack' },
+    stack: ['React', 'TypeScript', 'Fastify', 'Prisma', 'MapLibre'],
+    image: { src: '/work/stf-bus-1280.webp', srcSet: '/work/stf-bus-640.webp 640w, /work/stf-bus-1280.webp 1280w', w: 1280, h: 800 },
+    imageAlt: 'STFBus station screens in night and day mode, with the passenger map between them',
+    links: [
+      { label: 'Source', href: 'https://github.com/stefanutz02/stf-bus' },
     ],
   },
   {
@@ -77,9 +156,8 @@ export const projects: Project[] = [
     },
     role: { en: 'Design, front end, API', ro: 'Design, front end, API' },
     stack: ['Next.js', 'React', 'Tailwind CSS'],
-    image: { src: '/work/erainnovations-fold-1280.webp', srcSet: '/work/erainnovations-fold-1280.webp 1280w, /work/erainnovations-fold-2160.webp 2160w', w: 2160, h: 1350 },
+    image: { src: '/work/erainnovations-fold-1280.webp', srcSet: '/work/erainnovations-fold-640.webp 640w, /work/erainnovations-fold-1280.webp 1280w, /work/erainnovations-fold-2160.webp 2160w', w: 2160, h: 1350 },
     imageAlt: 'Era Innovations homepage with the headline Inovăm. Construim. Schimbăm.',
-    frame: 'screen',
     links: [
       { label: 'Live', href: 'https://erainnovations.ro' },
       { label: 'Source', href: 'https://github.com/stefanutz02/era-innovations-website' },
@@ -97,7 +175,6 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Express', 'SQLite'],
     image: { src: '/work/arhiva-note.webp', w: 800, h: 450 },
     imageAlt: 'Arhiva Note dashboard with a class average, absences and grade charts',
-    frame: 'stage',
     links: [{ label: 'Source', href: 'https://github.com/stefanutz02/arhiva-note' }],
   },
   {
@@ -110,9 +187,8 @@ export const projects: Project[] = [
     },
     role: { en: 'Theme, store setup', ro: 'Temă, configurare magazin' },
     stack: ['Shopify', 'Liquid'],
-    image: { src: '/work/anya-events-fold-1280.webp', srcSet: '/work/anya-events-fold-1280.webp 1280w, /work/anya-events-fold-2160.webp 2160w', w: 2160, h: 1350 },
+    image: { src: '/work/anya-events-fold-1280.webp', srcSet: '/work/anya-events-fold-640.webp 640w, /work/anya-events-fold-1280.webp 1280w, /work/anya-events-fold-2160.webp 2160w', w: 2160, h: 1350 },
     imageAlt: 'Anya Events storefront with embroidered christening towels',
-    frame: 'screen',
     links: [{ label: 'Live', href: 'https://anya-events.ro' }],
   },
 ];
@@ -216,7 +292,6 @@ export const dict = {
       title: 'Products in the wild.',
       role: 'Role',
       stack: 'Stack',
-      view: 'View',
     },
     lab: {
       label: 'Lab',
@@ -277,7 +352,6 @@ export const dict = {
       title: 'Produse în lumea reală.',
       role: 'Rol',
       stack: 'Stack',
-      view: 'Vezi',
     },
     lab: {
       label: 'Lab',

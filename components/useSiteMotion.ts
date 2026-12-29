@@ -13,8 +13,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
   - entrance: the name rises letter by letter out of its line masks, the light field
     condenses, the glass nav materialises, the rest settles in (about 2s, once).
   - scroll: Lenis inertia; headings rise line by line; the about statement lights up
-    word by word as you read it; project frames open from an inset and their image drifts.
-  - pointer: magnetic buttons, a glass "View" tag over project media, the light leans.
+    word by word as you read it; project cards rise one after another.
+  - pointer: magnetic buttons, the light leans.
   - reduced motion: no smoothing, no scrubs, everything simply present.
 */
 export function useSiteMotion(root: React.RefObject<HTMLElement | null>, heroProgress: React.MutableRefObject<number>) {
@@ -38,10 +38,9 @@ export function useSiteMotion(root: React.RefObject<HTMLElement | null>, heroPro
       mm.add(
         {
           motion: '(prefers-reduced-motion: no-preference)',
-          fine: '(pointer: fine)',
         },
         (ctx) => {
-          const { motion, fine } = ctx.conditions as { motion: boolean; fine: boolean };
+          const { motion } = ctx.conditions as { motion: boolean };
           if (!motion) return;
 
           /* ---------------- entrance ---------------- */
@@ -128,62 +127,12 @@ export function useSiteMotion(root: React.RefObject<HTMLElement | null>, heroPro
             { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '[data-portrait]', start: 'top bottom', end: 'bottom top', scrub: true } }
           );
 
-          /* ---------------- project frames ---------------- */
-          gsap.utils.toArray<HTMLElement>('[data-media]').forEach((media) => {
-            const r = getComputedStyle(media).borderTopLeftRadius || '24px';
-            gsap.fromTo(
-              media,
-              { clipPath: `inset(9% 7% 9% 7% round ${r})` },
-              {
-                clipPath: `inset(0% 0% 0% 0% round ${r})`,
-                ease: 'none',
-                scrollTrigger: { trigger: media, start: 'top 96%', end: 'top 40%', scrub: 0.8 },
-              }
-            );
-            const img = media.querySelector('[data-parallax]');
-            if (img) {
-              gsap.fromTo(
-                img,
-                { yPercent: -4, scale: 1.1 },
-                { yPercent: 4, scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true } }
-              );
-            }
-          });
-
           /* ---------------- contact light rises ---------------- */
           gsap.fromTo(
             '[data-contact-glow]',
             { scale: 0.6, opacity: 0.2 },
             { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'center center', scrub: true } }
           );
-
-          /* ---------------- cursor tag over project media ---------------- */
-          if (fine) {
-            const tag = document.querySelector<HTMLElement>('[data-cursor-tag]');
-            if (tag) {
-              const xTo = gsap.quickTo(tag, 'x', { duration: 0.55, ease: 'power3' });
-              const yTo = gsap.quickTo(tag, 'y', { duration: 0.55, ease: 'power3' });
-              const onMove = (e: PointerEvent) => {
-                xTo(e.clientX);
-                yTo(e.clientY);
-              };
-              window.addEventListener('pointermove', onMove, { passive: true });
-              const enter = () => gsap.to(tag, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', overwrite: 'auto' });
-              const leave = () => gsap.to(tag, { opacity: 0, scale: 0.4, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
-              const medias = gsap.utils.toArray<HTMLElement>('[data-media]');
-              medias.forEach((m) => {
-                m.addEventListener('pointerenter', enter);
-                m.addEventListener('pointerleave', leave);
-              });
-              return () => {
-                window.removeEventListener('pointermove', onMove);
-                medias.forEach((m) => {
-                  m.removeEventListener('pointerenter', enter);
-                  m.removeEventListener('pointerleave', leave);
-                });
-              };
-            }
-          }
         }
       );
 

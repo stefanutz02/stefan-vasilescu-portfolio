@@ -3,7 +3,7 @@ import { EMAIL, projects, socials, type Lang } from './content';
 
 export const SITE_URL = 'https://stefanvasilescu.com';
 export const NAME = 'Stefan Vasilescu';
-export const LAST_MODIFIED = '2026-12-01';
+export const LAST_MODIFIED = '2026-12-30';
 const ALTERNATE_NAMES = ['Ștefan Vasilescu', 'Stefan Vasilescu Piatra Neamț', 'stefanutz02'];
 
 export const PAGE_URL: Record<Lang, string> = {
